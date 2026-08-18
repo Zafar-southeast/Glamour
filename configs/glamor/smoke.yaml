@@ -1,0 +1,36 @@
+seed: 1203
+output_dir: artifacts/robust_160_glamor
+dataset:
+  path: examples/benchmark_160/papers.jsonl
+  format: json
+  train_ratio: 0.80
+knowledge_graph:
+  base_uri: https://example.org/glamor/
+  shapes_path: schemas/glamor_shapes.ttl
+walks:
+  num_walks: 512
+  termination_probability: 0.05
+  max_steps: 128
+  validation_ratio: 0.15
+  corpus_split_seed: 42
+language_model:
+  model_name: distilroberta-base
+  seed: 42
+  mlm_probability: 0.15
+  batch_size: 8
+  epochs: 1
+  learning_rate: 0.0005
+  weight_decay: 0.01
+  gradient_accumulation_steps: 1
+  fp16: false
+  dataloader_num_workers: 0
+  # WalkLM/DistilRoBERTa's full sequence limit; only training volume is reduced.
+  max_length: 512
+  embedding_batch_size: 8
+  gradient_checkpointing: false
+  resume_from_checkpoint: false
+evaluation:
+  map_k: 10
+  ndcg_k: 100
+  recall_ks: [20, 40, 60, 80, 100]
+  query_batch_size: 32

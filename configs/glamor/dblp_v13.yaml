@@ -1,0 +1,36 @@
+seed: 1203
+output_dir: artifacts/glamor_dblp_v13
+dataset:
+  # https://originalstatic.aminer.cn/misc/dblp.v13.7z
+  path: data/raw/dblp_v13.json
+  format: auto
+  train_ratio: 0.80
+knowledge_graph:
+  base_uri: https://example.org/glamor/
+  shapes_path: schemas/glamor_shapes.ttl
+walks:
+  num_walks: 450000
+  termination_probability: 0.05
+  max_steps: 1000000
+  validation_ratio: 0.15
+  corpus_split_seed: 42
+language_model:
+  model_name: distilroberta-base
+  seed: 42
+  mlm_probability: 0.15
+  batch_size: 16
+  epochs: 6
+  learning_rate: 0.0005
+  weight_decay: 0.01
+  gradient_accumulation_steps: 20
+  fp16: true
+  dataloader_num_workers: 8
+  max_length: 512
+  embedding_batch_size: 64
+  gradient_checkpointing: false
+  resume_from_checkpoint: false
+evaluation:
+  map_k: 10
+  ndcg_k: 100
+  recall_ks: [20, 40, 60, 80, 100]
+  query_batch_size: 32

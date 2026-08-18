@@ -1,0 +1,50 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix glamor: <https://example.org/glamor/> .
+
+glamor:EntityShape
+    a sh:NodeShape ;
+    sh:targetSubjectsOf rdf:type ;
+    sh:property [
+        sh:path glamor:name ;
+        sh:minCount 1 ;
+        sh:maxCount 1
+    ] .
+
+glamor:PaperShape
+    a sh:NodeShape ;
+    sh:targetClass glamor:paper ;
+    sh:property [
+        sh:path glamor:pid ;
+        sh:minCount 1 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path glamor:title ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minLength 1
+    ] .
+
+glamor:AuthorShape
+    a sh:NodeShape ;
+    sh:targetClass glamor:author ;
+    sh:property [
+        sh:path glamor:aid ;
+        sh:minCount 1 ;
+        sh:maxCount 1
+    ] .
+
+glamor:SectionShape
+    a sh:NodeShape ;
+    sh:targetClass glamor:section ;
+    sh:property [
+        sh:path glamor:paper_id ;
+        sh:minCount 1 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path glamor:section_type ;
+        sh:minCount 1 ;
+        sh:maxCount 1
+    ] .

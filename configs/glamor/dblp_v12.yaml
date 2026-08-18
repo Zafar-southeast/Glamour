@@ -1,0 +1,45 @@
+seed: 1203
+output_dir: artifacts/glamor_dblp_v12
+
+dataset:
+  # https://originalstatic.aminer.cn/misc/dblp.v12.7z
+  path: data/raw/dblp_v12.json
+  format: auto
+  train_ratio: 0.80
+
+knowledge_graph:
+  # The paper does not publish its ontology namespace. Replace this example
+  # namespace with a controlled project URI before publishing an RDF endpoint.
+  base_uri: https://example.org/glamor/
+  shapes_path: schemas/glamor_shapes.ttl
+
+walks:
+  # N is not usable in the GLAMOR paper ("N around alpha"). 450,000 follows
+  # the official implementation of the cited WalkLM method.
+  num_walks: 450000
+  termination_probability: 0.05
+  max_steps: 1000000  # Cited WalkLM implementation; alpha normally stops far earlier.
+  validation_ratio: 0.15
+  corpus_split_seed: 42  # Cited WalkLM implementation.
+
+language_model:
+  model_name: distilroberta-base
+  seed: 42  # TrainingArguments default used by the cited WalkLM implementation.
+  mlm_probability: 0.15
+  batch_size: 16
+  epochs: 6
+  learning_rate: 0.0005
+  weight_decay: 0.01
+  gradient_accumulation_steps: 20
+  fp16: true
+  dataloader_num_workers: 8
+  max_length: 512
+  embedding_batch_size: 64
+  gradient_checkpointing: false
+  resume_from_checkpoint: false
+
+evaluation:
+  map_k: 10       # GLAMOR does not state a MAP cutoff; aligned with GCR-GAN.
+  ndcg_k: 100     # GLAMOR does not state an nDCG cutoff.
+  recall_ks: [20, 40, 60, 80, 100]
+  query_batch_size: 32

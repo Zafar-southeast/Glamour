@@ -1,0 +1,14 @@
+{
+  "paper": "GLAMOR, DBLP-V13 cold-start papers, Table 3",
+  "cold_start_definition": "papers lacking author information",
+  "metrics": {
+    "MAP": 0.596,
+    "nDCG": 0.650,
+    "Recall@20": 0.605
+  },
+  "metric_mapping": {},
+  "unresolved_cutoffs": [
+    "The paper does not state the MAP cutoff.",
+    "The paper does not state the nDCG cutoff."
+  ]
+}

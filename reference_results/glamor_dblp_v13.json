@@ -1,0 +1,17 @@
+{
+  "paper": "GLAMOR, DBLP-V13, Table 2",
+  "metrics": {
+    "MAP": 0.638,
+    "nDCG": 0.680,
+    "Recall@20": 0.643,
+    "Recall@40": 0.674,
+    "Recall@60": 0.762,
+    "Recall@80": 0.805,
+    "Recall@100": 0.837
+  },
+  "metric_mapping": {},
+  "unresolved_cutoffs": [
+    "The paper does not state the MAP cutoff.",
+    "The paper does not state the nDCG cutoff."
+  ]
+}
